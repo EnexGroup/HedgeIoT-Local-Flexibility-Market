@@ -14,3 +14,24 @@ tsconfig.tsbuildinfo
 
 dist
 .env
+# Certificates & keys
+acme.json
+letsencrypt/
+*.pem
+*.key
+*.p12
+*.crt
+
+# Docker sensitive overrides
+docker-compose.override.yml
+docker-compose.*.yml
+
+# Logs & dumps
+*.log
+*.sql
+*.dump
+
+# IDE / OS
+.DS_Store
+.idea/
+.vscode/
