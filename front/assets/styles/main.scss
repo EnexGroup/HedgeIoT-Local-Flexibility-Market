@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import './variables.scss';
+
+::-webkit-scrollbar {
+  /* Define the thickness */
+  width: 10px;
+  height: 10px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: linear-gradient(
+    240deg,
+    rgba(255, 193, 5, 0.2) 0%,
+    rgba(38, 168, 130, 0.2) 70%
+  ) !important;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    240deg,
+    rgba(255, 193, 5, 1) 0%,
+    rgba(38, 168, 130, 1) 70%
+  ) !important;
+}
+
+.v-tooltip > .v-overlay__content {
+  background: rgba(38, 168, 130, 0.9) !important;
+  font-weight: 900;
+}
+.v-field {
+  color: rgba(38, 168, 130, 10) !important;
+
+  &--focused {
+    background: linear-gradient(
+      60deg,
+      rgba(255, 193, 5, 0.07) 0%,
+      rgba(38, 168, 130, 0.07) 70%
+    ) !important;
+  }
+
+  &__suffix__text {
+    color: rgba(38, 168, 130, 10) !important;
+  }
+}
+.custom {
+  &__rotate-90 {
+    transform: rotate(90deg);
+  }
+  &__rotate-180 {
+    transform: rotate(180deg);
+  }
+  &__cursor-pointer {
+    cursor: pointer;
+  }
+  &__disable {
+    cursor: not-allowed;
+    filter: grayscale(1);
+  }
+  &__font {
+    &_h1 {
+      &_sb {
+        font-size: $font-size-h1;
+        line-height: 150%;
+        font-weight: 600;
+      }
+      &_m {
+        font-size: $font-size-h1;
+        line-height: 150%;
+        font-weight: 500;
+      }
+    }
+
+    &_xl {
+      &_sb {
+        font-size: $font-size-xlarge;
+        line-height: 140%;
+        font-weight: 600;
+      }
+      &_n {
+        font-size: $font-size-xlarge;
+        line-height: 140%;
+        font-weight: 400;
+      }
+      &_l {
+        font-size: $font-size-xlarge;
+        line-height: 140%;
+        font-weight: 300;
+      }
+    }
+    &_l {
+      &_sb {
+        font-size: $font-size-large;
+        line-height: 135%;
+        font-weight: 600;
+      }
+      &_m {
+        font-size: $font-size-large;
+        line-height: 135%;
+        font-weight: 500;
+      }
+      &_r {
+        font-size: $font-size-large;
+        line-height: 135%;
+        font-weight: 400;
+      }
+    }
+    &_n {
+      &_sb {
+        font-size: $font-size-normal;
+        line-height: 150%;
+        font-weight: 600;
+      }
+      &_m {
+        font-size: $font-size-normal;
+        line-height: 150%;
+        font-weight: 500;
+      }
+      &_r {
+        font-size: $font-size-normal !important;
+        line-height: 150% !important;
+        font-weight: 400 !important;
+      }
+      &_l {
+        font-size: $font-size-normal !important;
+        line-height: 150% !important;
+        font-weight: 300 !important;
+      }
+    }
+    &_s {
+      &_sb {
+        font-size: $font-size-small !important;
+        line-height: 140% !important;
+        font-weight: 600 !important;
+      }
+      &_m {
+        font-size: $font-size-small !important;
+        line-height: 140% !important;
+        font-weight: 500 !important;
+      }
+      &_r {
+        font-size: $font-size-small !important;
+        line-height: 140% !important;
+        font-weight: 400 !important;
+      }
+      &_l {
+        font-size: $font-size-small;
+        line-height: 140%;
+        font-weight: 400 !important;
+      }
+    }
+    &_xs {
+      &_r {
+        font-size: $font-size-xsmall !important;
+        line-height: 140%;
+        font-weight: 500;
+      }
+      &_l {
+        font-size: $font-size-xsmall;
+        line-height: 140%;
+        font-weight: 300 !important;
+      }
+    }
+  }
+}
