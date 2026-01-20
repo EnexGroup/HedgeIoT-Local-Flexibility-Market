@@ -51,6 +51,10 @@ npm install
 npm run dev
 ```
 
+## About
+
+This platform has been developed by HEnEx in the context of the research project [Hedge IoT](https://hedgeiot.eu/).
+
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
