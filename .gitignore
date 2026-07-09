@@ -1,0 +1,16 @@
+node_modules
+*/node_modules
+*/.nuxt
+*/.output
+
+# local env files
+*/.env*.local
+*/.env
+
+# turbo repo generated file ignore
+.turbo
+
+tsconfig.tsbuildinfo
+
+dist
+.env

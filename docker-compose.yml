@@ -1,0 +1,117 @@
+﻿version: '3.8'
+services:
+  api:
+    container_name: hedgeiot_api
+    restart: always
+    build:
+      context: ./api
+      dockerfile: ./Dockerfile
+    mem_limit: 3g # Increased to 3GB
+    env_file:
+      - ./api/.env
+    depends_on:
+      - db
+      # - redis
+      # - rabbitmq
+    ports:
+      - '3000:3000'
+      - '3002:3002'
+      - '3003:3003'
+    networks:
+      - app-network
+
+  front:
+    container_name: hedgeiot_front
+    restart: always
+    build:
+      context: ./front
+      dockerfile: ./Dockerfile
+    mem_limit: 512m # Added limit
+    env_file:
+      - ./front/.env
+    depends_on:
+      - api
+    ports:
+      - '8080:8080' # Add this line
+    labels:
+      - 'traefik.enable=true'
+      - 'traefik.http.routers.front.rule=Host(`hedgeiot.enexgroup.gr`)'
+      # - 'traefik.http.routers.front.rule=Host(`localhost`)'
+      - 'traefik.http.routers.front.entrypoints=websecure'
+      - 'traefik.http.routers.front.tls.certresolver=myresolver'
+      - 'traefik.http.routers.front.tls.options=default'
+      - 'traefik.http.services.front.loadbalancer.server.port=8080'
+    networks:
+      - app-network
+
+  db:
+    image: postgres:17
+    restart: always
+    mem_limit: 1g # Keep at 1GB
+    env_file:
+      - ./api/.env
+    container_name: hedgeiot_postgres
+    ports:
+      - '5432:5432'
+    expose:
+      - '5432'
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      - app-network
+
+  traefik:
+    image: traefik:v2.10
+    container_name: hedgeiot_traefik
+    command:
+      - '--api.insecure=false' # Optional: Disable this in production
+      - '--providers.docker=true'
+      - '--providers.file.filename=/etc/traefik/traefik-config.yml' # Load TLS options from config file
+      - '--entrypoints.web.address=:80'
+      - '--entrypoints.web.http.redirections.entryPoint.to=websecure' # Redirect HTTP to HTTPS
+      - '--entrypoints.web.http.redirections.entryPoint.scheme=https' # Use HTTPS scheme for redirection
+      - '--entrypoints.websecure.address=:443'
+      - '--certificatesresolvers.myresolver.acme.tlschallenge=true'
+      - '--certificatesresolvers.myresolver.acme.email=s.filippou@enexgroup.com' # Replace with your email
+      - '--certificatesresolvers.myresolver.acme.storage=/letsencrypt/acme.json'
+    labels:
+      - 'traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https'
+      - 'traefik.http.middlewares.redirect-to-https.redirectscheme.permanent=true'
+      - 'traefik.http.routers.redirs.rule=hostregexp(`{host:.+}`)'
+      - 'traefik.http.routers.redirs.entrypoints=web'
+      - 'traefik.http.routers.redirs.middlewares=redirect-to-https'
+      - 'traefik.tls.options.default.minVersion=VersionTLS12'
+      - 'traefik.tls.options.default.cipherSuites=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305'
+    ports:
+      - '80:80' # HTTP
+      - '443:443' # HTTPS
+      - '8081:8080' # Traefik Dashboard (optional) - changed to avoid conflict with front service
+    volumes:
+      - '/var/run/docker.sock:/var/run/docker.sock:ro'
+      - './letsencrypt:/letsencrypt' # Directory to store certificates
+      - './traefik-config.yml:/etc/traefik/traefik-config.yml' # TLS configuration file
+    networks:
+      - app-network
+    depends_on:
+      - permission-fix
+
+  permission-fix:
+    image: alpine:3.18
+    container_name: hedgeiot_permission_fix
+    entrypoint: >
+      sh -c "
+      mkdir -p /letsencrypt &&
+      touch /letsencrypt/acme.json &&
+      chmod 600 /letsencrypt/acme.json
+      "
+    volumes:
+      - './letsencrypt:/letsencrypt'
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  db_data:
